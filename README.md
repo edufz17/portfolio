@@ -1,104 +1,77 @@
 # Eduardo Fernández Zarza — Portfolio
 
-<img width="1164" height="540" alt="Screenshot From 2026-11-08 10-21-44" src="https://github.com/user-attachments/assets/c65b7250-d799-4c3a-9bee-00557dfdb327" />
+I'm a second-year Multiplatform Application Development (FP DAM) student interested in Python, backend development, and data engineering. This bilingual portfolio brings together my projects, training, certificates, and résumé.
 
-**Developer in Training — Python, Backend & Data Engineering**  
-Student of **Higher Vocational Education in Multiplatform Application Development (FP DAM)**
+[Visit the portfolio in English](https://edufz17.github.io/portfolio/?lang=en) · [Ver el portfolio en español](https://edufz17.github.io/portfolio/?lang=es)
 
-Fully responsive, bilingual website (English / Spanish).
+## Pages
 
----
+Each section has its own HTML page and shareable URL. The header links directly to each section. At the end of each page, the navigation names the previous and next destinations. The last page links back to Home.
 
-## 🌐 Live Demo
+| Page | What you'll find |
+| --- | --- |
+| [Home](index.html) | An introduction, a Python profile, my résumé, and contact links. |
+| [About](about.html) | My background, technical interests, and the work placement I'm looking for. |
+| [Projects](projects.html) | The Spanish Electricity Market Analyzer, the MatriculasSpring enrollment API, and this portfolio, with links to their repositories. |
+| [Certificates](certificates.html) | PDFs for Stanford Code in Place, Cambridge C1 English, and Backend with Python & FastAPI, alongside additional courses. |
+| [Skills](skills.html) | Languages, frameworks, and tools I work with. |
+| [Education](education.html) | My current DAM studies and earlier Mechanical Engineering studies. |
 
-[View Portfolio →](https://edufz17.github.io/portfolio/)
+The featured **Spanish Electricity Market Analyzer** extracts data from a public electricity API, transforms it with Pandas, and loads it into PostgreSQL. Its project page walks through those three stages in a sand-colored panel against the portfolio's light beige background. [Explore the pipeline repository](https://github.com/edufz17/PipelineETL)
 
----
+## Project structure
 
-## 🧠 How This Site Was Built (AI-Agent-Assisted)
+The HTML pages stay in the repository root so the existing page URLs and GitHub Pages entry point remain unchanged. Static files are grouped under `assets/` by type:
 
-As a DAM student with a **clear focus on Python, Backend, and Data Engineering** (OOP, ETL pipelines, REST APIs, databases, and data processing), frontend development is not my primary area of specialization.
-
-However, knowing how to **direct, review, and refine AI-generated code** is a highly valuable engineering skill. This portfolio demonstrates that workflow:
-
-- I used **AI coding agents** to generate the initial scaffold, responsive layout, and internationalization framework.
-- I audited, corrected, and refined the generated code: bilingual content, project and certificate data, navigation, responsive details, accessibility, and contact links.
-- I iterated on the result to deliver a clean, maintainable product aligned with my technical goals.
-
-The goal was not to bypass learning frontend, but to **demonstrate critical and productive use of AI coding agents** while keeping my focus on architecture, logic, and core project value.
-
----
-
-## ✨ Features
-
-- **Fully bilingual** (English ↔ Spanish) with dynamic language switching and `localStorage` persistence — no page reloads
-- Modern, clean, and 100% responsive mobile-first design
-- **Featured data-engineering project**: the Spanish Electricity Market Analyzer is highlighted first with an ETL pipeline visual (Extract → Transform → Load)
-- Project showcase with GitHub/demo links, tech tags, and a dedicated AI-agent workflow label for this site
-- Featured certifications section (Stanford Code in Place, Cambridge C1 Advanced, and Backend with Python + FastAPI)
-- Resume download
-- Direct contact via email and social profiles
-- Smooth animations, scroll reveals, and reduced-motion support
-- Lightweight, no-build static site (Tailwind CSS CDN + vanilla JavaScript)
-
----
-
-## 🛠 Tech Stack
-
-- **HTML5**, **Tailwind CSS**, **Vanilla JavaScript**
-- Custom internationalization (i18n) engine with English/Spanish dictionaries
-- Mobile-first, accessible design patterns
-- Direct email contact through `mailto:` links
-
----
-
-## 📂 Project Structure
-
-```bash
+```text
 portfolio/
 ├── index.html
+├── about.html
+├── projects.html
+├── certificates.html
+├── skills.html
+├── education.html
 ├── assets/
-│   ├── certificates/
-│   │   ├── stanford-code-in-place.pdf
-│   │   ├── cambridge-c1.pdf
-│   │   └── FastAPI.pdf
-│   └── resume.pdf
-├── css/
-│   └── styles.css
-├── js/
-│   ├── i18n.js
-│   └── main.js
+│   ├── css/
+│   │   └── styles.css
+│   ├── js/
+│   │   ├── i18n.js
+│   │   └── main.js
+│   ├── images/
+│   │   ├── favicon.svg
+│   │   └── surface.svg
+│   └── documents/
+│       ├── resume.pdf
+│       └── certificates/
+│           ├── FastAPI.pdf
+│           ├── cambridge-c1.pdf
+│           └── stanford-code-in-place.pdf
 └── README.md
 ```
 
----
+## Run locally
 
-## 🚀 Featured Projects
+From the repository root, start a static server with Python 3. The site uses HTML, CSS, and vanilla JavaScript and requires no build step or package installation.
 
-- **[Spanish Electricity Market Analyzer](https://github.com/edufz17/PipelineETL)** — End-to-end ETL pipeline in Python: extracts Spanish electricity market data from a public API, transforms it with Pandas, and loads it into PostgreSQL.
-- **MatriculasSpring** — REST API for school enrollment management built with Java 21, Spring Boot, Spring Data JPA, Hibernate, and MySQL.
-- **Portfolio Web** — This site: an AI-agent-assisted project later audited, corrected, and refined by hand.
-
----
-
-## 📜 Featured Certifications
-
-- **Stanford Code in Place** — Stanford University
-- **Cambridge C1 Advanced English** — Cambridge Assessment English
-- **Backend Development with Python & FastAPI**
-
----
-
-## 💻 Run Locally
-
-No build step required. From the project root:
-
-```bash
-# Python
-python -m http.server 5500
-
-# Node (if available)
-npx serve .
+```sh
+python3 -m http.server 5500 --bind 127.0.0.1
 ```
 
-Then open `http://localhost:5500`.
+[Open the local portfolio](http://127.0.0.1:5500/)
+
+## Languages and navigation
+
+- Switch between **EN** and **ES** on any page. Internal page links carry the selected language, so a URL such as `projects.html?lang=es` opens directly in Spanish.
+- On a first visit without a language in the URL, the site uses a saved preference if available, then the browser language. English is the fallback.
+- Bookmarks from the original single-page site still work with JavaScript enabled. For example, `index.html#projects` redirects to `projects.html`. The new page links also work with JavaScript disabled, using the English HTML content.
+
+## Maintaining the site
+
+| To update | Edit |
+| --- | --- |
+| Page content | The corresponding HTML file and its English and Spanish strings in [assets/js/i18n.js](assets/js/i18n.js). Keep the default English HTML in sync with the dictionary. |
+| Navigation | The header and previous/next links are in each HTML file. [assets/js/main.js](assets/js/main.js) handles the mobile menu and redirects from old bookmarks. |
+| Visual design | [assets/css/styles.css](assets/css/styles.css) defines the palette, typography, responsive layouts, and print styles. |
+| Downloads | The [résumé](assets/documents/resume.pdf) and [certificate PDFs](assets/documents/certificates/) are served directly from the repository. |
+
+I used AI coding agents for the initial scaffold, then reviewed and refined the bilingual content, project details, navigation, and responsive design.

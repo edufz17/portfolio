@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" data-i18n-content="projects.subtitle" content="Data engineering first, then backend and web. A selection of the work I&#x27;m most proud of.">
+    <meta name="theme-color" content="#f3ebdd">
+    <title>Projects | Eduardo Fernández Zarza</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  </head>
+  <body data-page="projects">
+    <a class="skip-link" href="#main-content" data-i18n="ui.skip">Skip to content</a>
+    <header id="header" class="masthead">
+      <div class="bar wrap">
+        <a class="brand" aria-label="Home · Eduardo Fernández Zarza" data-i18n-label="nav.brand" href="index.html" data-page-link>
+          <span class="monogram" aria-hidden="true">E</span>
+          <span>Eduardo Fernández</span>
+        </a>
+        <nav class="desktop-nav" aria-label="Main navigation" data-i18n-label="ui.main">
+          <a class="nav-link" data-i18n="nav.about" href="about.html" data-page-link>About</a>
+          <a class="nav-link" data-i18n="nav.projects" href="projects.html" data-page-link aria-current="page">Projects</a>
+          <a class="nav-link" data-i18n="nav.certificates" href="certificates.html" data-page-link>Certificates</a>
+          <a class="nav-link" data-i18n="nav.skills" href="skills.html" data-page-link>Skills</a>
+          <a class="nav-link" data-i18n="nav.education" href="education.html" data-page-link>Education</a>
+        </nav>
+        <div class="nav-tools">
+          <div class="lang-toggle" role="group" aria-label="Language" data-i18n-label="ui.language" hidden>
+            <button aria-pressed="true" class="lang-btn" data-lang="en" lang="en" aria-label="English" title="English" type="button">
+              <span>EN</span>
+            </button>
+            <button aria-pressed="false" class="lang-btn" data-lang="es" lang="es" aria-label="Español" title="Español" type="button">
+              <span>ES</span>
+            </button>
+          </div>
+          <button aria-controls="mobile-menu" aria-expanded="false" aria-label="Menu" data-i18n-label="ui.menu" class="menu-button" id="menu-btn" type="button">
+            <svg aria-hidden="true" fill="none" id="menu-icon-open" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+            <svg aria-hidden="true" fill="none" id="menu-icon-close" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <nav id="mobile-menu" class="hidden" aria-label="Mobile navigation" data-i18n-label="ui.mobile">
+        <a class="mobile-nav-link" data-i18n="nav.about" href="about.html" data-page-link>About</a>
+        <a class="mobile-nav-link" data-i18n="nav.projects" href="projects.html" data-page-link aria-current="page">Projects</a>
+        <a class="mobile-nav-link" data-i18n="nav.certificates" href="certificates.html" data-page-link>Certificates</a>
+        <a class="mobile-nav-link" data-i18n="nav.skills" href="skills.html" data-page-link>Skills</a>
+        <a class="mobile-nav-link" data-i18n="nav.education" href="education.html" data-page-link>Education</a>
+      </nav>
+    </header>
+    <main id="main-content" tabindex="-1">
+      <section id="projects" class="chapter wrap">
+        <header class="chapter-head">
+          <p class="eyebrow" data-i18n="projects.label">Projects</p>
+          <h1 data-i18n="projects.title">Things I've built and shipped</h1>
+          <p class="intro" data-i18n="projects.subtitle">Data engineering first, then backend and web. A selection of the work I'm most proud of.</p>
+        </header>
+        <article class="featured-work">
+          <div class="work-main">
+            <div class="work-meta">
+              <span class="work-index">01</span>
+              <span data-i18n="projects.featured">Featured project</span>
+              <span class="status" data-i18n="projects.p3.status">Actively developed</span>
+            </div>
+            <h2 id="project-p3" data-i18n="projects.p3.title">Spanish Electricity Market Analyzer</h2>
+            <span class="kicker" data-i18n="projects.p3.kicker">End-to-end data pipeline</span>
+            <p data-i18n="projects.p3.desc">
+              An end-to-end ETL pipeline that extracts Spanish electricity market data from a public API,
+              cleans and transforms it with Pandas, and loads it into PostgreSQL. It covers the full data
+              lifecycle — extraction, validation, transformation and storage — leaving a clean,
+              analysis-ready dataset.
+            </p>
+            <div class="tech">
+              <span>Python</span>
+              <span>Pandas</span>
+              <span>PostgreSQL</span>
+              <span>ETL</span>
+              <span>Data Engineering</span>
+            </div>
+            <p class="progress">
+              <span data-i18n="projects.p3.progress">Working pipeline · architecture evolving</span>
+            </p>
+            <div class="project-links">
+              <a id="repo-p3" aria-labelledby="repo-p3 project-p3" data-i18n="projects.github" href="https://github.com/edufz17/PipelineETL" rel="noopener noreferrer" target="_blank">GitHub</a>
+            </div>
+          </div>
+          <aside class="pipeline">
+            <div class="file-label"><span class="file-glyph" aria-hidden="true"></span>pipeline.py</div>
+            <ol>
+              <li>
+                <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+                <div>
+                  <p data-i18n="projects.p3.stage1Title">Extract</p>
+                  <p data-i18n="projects.p3.stage1Desc">Pulls market data from a public electricity API.</p>
+                </div>
+              </li>
+              <li>
+                <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+                <div>
+                  <p data-i18n="projects.p3.stage2Title">Transform</p>
+                  <p data-i18n="projects.p3.stage2Desc">Cleans, normalises and aggregates the raw data with Pandas.</p>
+                </div>
+              </li>
+              <li>
+                <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+                <div>
+                  <p data-i18n="projects.p3.stage3Title">Load</p>
+                  <p data-i18n="projects.p3.stage3Desc">Stores the result in PostgreSQL, ready to query.</p>
+                </div>
+              </li>
+            </ol>
+            <p class="result">
+              <span data-i18n="projects.p3.result">Analysis-ready dataset</span>
+            </p>
+          </aside>
+        </article>
+        <div class="other-work">
+          <article>
+            <span class="work-index">02</span>
+            <h2 id="project-p1" data-i18n="projects.p1.title">Portfolio Web</h2>
+            <p data-i18n="projects.p1.desc">
+              Built by directing AI coding agents for the initial scaffold, then auditing and refining
+              the code myself: bilingual content, responsive layout, project data and contact flow.
+            </p>
+            <div class="tech">
+              <span>HTML</span>
+              <span>CSS</span>
+              <span data-i18n="projects.p1.tailwind">Tailwind (initial version)</span>
+              <span>JavaScript</span>
+              <span data-i18n="projects.p1.aiTag">AI-agent workflow</span>
+            </div>
+            <div class="project-links">
+              <a id="repo-p1" aria-labelledby="repo-p1 project-p1" data-i18n="projects.github" href="https://github.com/edufz17/portfolio" rel="noopener noreferrer" target="_blank">GitHub</a>
+              <a data-i18n="projects.demo" href="https://edufz17.github.io/portfolio/">Live Demo</a>
+            </div>
+          </article>
+          <article>
+            <span class="work-index">03</span>
+            <h2 id="project-p2" data-i18n="projects.p2.title">MatriculasSpring</h2>
+            <p data-i18n="projects.p2.desc">
+              Spring Boot REST API for managing school enrollment data (students and courses). Built
+              with Java 21, Spring Boot 3/4, Spring Data JPA, Hibernate, and MySQL.
+            </p>
+            <div class="tech">
+              <span>Java 21</span>
+              <span>Spring Boot</span>
+              <span>Spring Data JPA</span>
+              <span>Hibernate</span>
+              <span>MySQL</span>
+              <span>Maven</span>
+            </div>
+            <div class="project-links">
+              <a id="repo-p2" aria-labelledby="repo-p2 project-p2" data-i18n="projects.github" href="https://github.com/edufz17/MatriculasSpring" rel="noopener noreferrer" target="_blank">GitHub</a>
+            </div>
+          </article>
+        </div>
+      </section>
+      <nav class="page-turn wrap" aria-label="Browse sections" data-i18n-label="pager.label">
+        <a class="turn-link backward" href="about.html" data-page-link rel="prev">
+          <span class="turn-caption" data-i18n="pager.previous">Previous</span>
+          <span class="turn-title" data-i18n="nav.about">About</span>
+        </a>
+        <a class="turn-link forward" href="certificates.html" data-page-link rel="next">
+          <span class="turn-caption" data-i18n="pager.next">Next</span>
+          <span class="turn-title" data-i18n="nav.certificates">Certificates</span>
+        </a>
+      </nav>
+    </main>
+    <footer>
+      <div class="wrap foot">
+        <div>
+          <p>© <span id="year"></span> Eduardo Fernández Zarza. <span data-i18n="footer.rights">All rights reserved.</span> </p>
+          <p data-i18n="footer.langNote">This site is available in English and Spanish.</p>
+        </div>
+        <div class="socials">
+          <a aria-label="GitHub" class="social-icon" href="https://github.com/edufz17" rel="noopener noreferrer" target="_blank">
+            <svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24">
+              <path clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" fill-rule="evenodd"></path>
+            </svg>
+          </a>
+          <a aria-label="LinkedIn" class="social-icon" href="https://www.linkedin.com/in/eduardo-fern%C3%A1ndez-980619375/" rel="noopener noreferrer" target="_blank">
+            <svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path>
+            </svg>
+          </a>
+          <a aria-label="Email" data-i18n-label="ui.email" class="social-icon" href="mailto:efzgh.17@gmail.com">
+            <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </footer>
+    <script src="assets/js/i18n.js"></script>
+    <script src="assets/js/main.js"></script>
+  </body>
+</html>

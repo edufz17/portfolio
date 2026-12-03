@@ -4,7 +4,24 @@
  */
 const translations = {
   en: {
+    "ui.skip": "Skip to content",
+    "ui.main": "Main navigation",
+    "ui.mobile": "Mobile navigation",
+    "ui.language": "Language",
+    "ui.menu": "Menu",
+    "ui.email": "Email",
+    "ui.period": "2025 — Present",
+    "ui.english": "English C1",
+    "ui.remote": "Online",
+    "ui.oop": "OOP",
+
     // Nav
+    "nav.home": "Home",
+    "nav.brand": "Home · Eduardo Fernández Zarza",
+    "pager.label": "Browse sections",
+    "pager.previous": "Previous",
+    "pager.next": "Next",
+    "pager.return": "Return to",
     "nav.about": "About",
     "nav.projects": "Projects",
     "nav.certificates": "Certificates",
@@ -56,6 +73,7 @@ const translations = {
     "projects.p1.desc":
       "Built by directing AI coding agents for the initial scaffold, then auditing and refining the code myself: bilingual content, responsive layout, project data and contact flow.",
     "projects.p1.aiTag": "AI-agent workflow",
+    "projects.p1.tailwind": "Tailwind (initial version)",
     "projects.p2.title": "MatriculasSpring",
     "projects.p2.desc":
       "Spring Boot REST API for managing school enrollment data (students and courses). Built with Java 21, Spring Boot 3/4, Spring Data JPA, Hibernate, and MySQL.",
@@ -151,7 +169,24 @@ const translations = {
   },
 
   es: {
+    "ui.skip": "Saltar al contenido",
+    "ui.main": "Navegación principal",
+    "ui.mobile": "Navegación móvil",
+    "ui.language": "Idioma",
+    "ui.menu": "Menú",
+    "ui.email": "Correo electrónico",
+    "ui.period": "2025 — Actualidad",
+    "ui.english": "Inglés C1",
+    "ui.remote": "En línea",
+    "ui.oop": "POO",
+
     // Nav
+    "nav.home": "Inicio",
+    "nav.brand": "Inicio · Eduardo Fernández Zarza",
+    "pager.label": "Navegación entre secciones",
+    "pager.previous": "Anterior",
+    "pager.next": "Siguiente",
+    "pager.return": "Volver a",
     "nav.about": "Sobre mí",
     "nav.projects": "Proyectos",
     "nav.certificates": "Certificados",
@@ -202,6 +237,7 @@ const translations = {
     "projects.p1.desc":
       "Construido dirigiendo agentes de IA para el esqueleto inicial y, después, auditando y refinando yo mismo el código: contenido bilingüe, diseño responsive, datos de proyectos y flujo de contacto.",
     "projects.p1.aiTag": "Flujo con agentes de IA",
+    "projects.p1.tailwind": "Tailwind (versión inicial)",
     "projects.p2.title": "MatriculasSpring",
     "projects.p2.desc":
       "API REST con Spring Boot para gestionar matrículas escolares (alumnos y cursos). Desarrollado con Java 21, Spring Boot 3/4, Spring Data JPA, Hibernate y MySQL.",
@@ -292,59 +328,72 @@ const translations = {
 
 const LANG_STORAGE_KEY = "portfolio-lang";
 
-function getNestedTranslation(lang, key) {
-  const dict = translations[lang] || translations.en;
-  return dict[key];
+function setLanguage(lang, remember = true) {
+  lang = lang === "es" ? "es" : "en";
+  const strings = translations[lang];
+  document.documentElement.lang = lang;
+  const url = new URL(location.href);
+  if (remember) {
+    try {
+      localStorage.setItem(LANG_STORAGE_KEY, lang);
+    } catch {
+      // The page links below also carry the selected language.
+    }
+    url.searchParams.set("lang", lang);
+    try {
+      history.replaceState(history.state, "", url.href);
+    } catch {
+      // Some local-file previews disallow URL changes.
+    }
+  }
+
+  document.querySelectorAll("[data-i18n]").forEach((element) => {
+    element.textContent = strings[element.dataset.i18n];
+  });
+  document.querySelectorAll("[data-i18n-label]").forEach((element) => {
+    element.setAttribute("aria-label", strings[element.dataset.i18nLabel]);
+  });
+  document.querySelectorAll(".lang-btn").forEach((button) => {
+    button.setAttribute("aria-pressed", String(button.dataset.lang === lang));
+  });
+
+  document.querySelectorAll("a[data-page-link]").forEach((link) => {
+    link.search = "?lang=" + lang;
+  });
+
+  const page = document.body.dataset.page;
+  const label = page === "home" ? null : strings["nav." + page];
+  const homeTitle = lang === "es" ? "Desarrollador Multiplataforma" : "Multiplatform Developer";
+  document.title = label ? label + " | Eduardo Fernández Zarza" : "Eduardo Fernández Zarza | " + homeTitle;
+  const description = document.querySelector('meta[name="description"]');
+  description.content = strings[description.dataset.i18nContent];
 }
 
-function setLanguage(lang) {
-  if (!translations[lang]) lang = "en";
-
-  document.documentElement.lang = lang;
-  localStorage.setItem(LANG_STORAGE_KEY, lang);
-
-  // Text content
-  document.querySelectorAll("[data-i18n]").forEach((el) => {
-    const key = el.getAttribute("data-i18n");
-    const value = getNestedTranslation(lang, key);
-    if (value != null) el.textContent = value;
-  });
-
-  // Placeholders
-  document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
-    const key = el.getAttribute("data-i18n-placeholder");
-    const value = getNestedTranslation(lang, key);
-    if (value != null) el.setAttribute("placeholder", value);
-  });
-
-  // Toggle button states
-  document.querySelectorAll(".lang-btn").forEach((btn) => {
-    const isActive = btn.getAttribute("data-lang") === lang;
-    btn.classList.toggle("active", isActive);
-    btn.setAttribute("aria-pressed", String(isActive));
-  });
-
-  // Document title
-  document.title =
-    lang === "es"
-      ? "Eduardo Fernández Zarza | Desarrollador Multiplataforma"
-      : "Eduardo Fernández Zarza | Multiplatform Developer";
+function syncPageLanguage() {
+  const requested = new URLSearchParams(location.search).get("lang");
+  if (requested === "en" || requested === "es") {
+    setLanguage(requested, false);
+    return;
+  }
+  let saved;
+  try {
+    saved = localStorage.getItem(LANG_STORAGE_KEY);
+  } catch {
+    // Use the browser language if there is no access to saved preferences.
+  }
+  const preferred = (navigator.language || "en").slice(0, 2).toLowerCase();
+  setLanguage(saved === "es" || saved === "en" ? saved : preferred, false);
 }
 
 function initI18n() {
-  const saved = localStorage.getItem(LANG_STORAGE_KEY);
-  const browser = (navigator.language || "en").slice(0, 2).toLowerCase();
-  const initial = saved || (browser === "es" ? "es" : "en");
-
-  setLanguage(initial);
-
-  document.querySelectorAll(".lang-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const lang = btn.getAttribute("data-lang");
-      setLanguage(lang);
-    });
+  syncPageLanguage();
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted) syncPageLanguage();
   });
+  document.querySelectorAll(".lang-btn").forEach((button) => {
+    button.addEventListener("click", () => setLanguage(button.dataset.lang));
+  });
+  document.querySelector(".lang-toggle").hidden = false;
 }
 
-// Export for main.js (global)
 window.portfolioI18n = { setLanguage, initI18n, translations };
