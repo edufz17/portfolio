@@ -41,6 +41,8 @@ portfolio/
 │   │   ├── favicon.svg
 │   │   └── surface.svg
 │   └── documents/
+│       ├── CV_Eduardo_EN.pdf
+│       ├── CV_Eduardo_ES.pdf
 │       ├── resume.pdf
 │       └── certificates/
 │           ├── FastAPI.pdf
@@ -72,6 +74,6 @@ python3 -m http.server 5500 --bind 127.0.0.1
 | Page content | The corresponding HTML file and its English and Spanish strings in [assets/js/i18n.js](assets/js/i18n.js). Keep the default English HTML in sync with the dictionary. |
 | Navigation | The header and previous/next links are in each HTML file. [assets/js/main.js](assets/js/main.js) handles the mobile menu and redirects from old bookmarks. |
 | Visual design | [assets/css/styles.css](assets/css/styles.css) defines the palette, typography, responsive layouts, and print styles. |
-| Downloads | The [résumé](assets/documents/resume.pdf) and [certificate PDFs](assets/documents/certificates/) are served directly from the repository. |
+| Downloads | The résumé link follows the active language and downloads the [English](assets/documents/CV_Eduardo_EN.pdf) or [Spanish](assets/documents/CV_Eduardo_ES.pdf) CV as `CV_Eduardo_Fernandez_Zarza_EN.pdf` or `CV_Eduardo_Fernandez_Zarza_ES.pdf`. Without JavaScript, it downloads [both versions](assets/documents/resume.pdf), English first. [Certificate PDFs](assets/documents/certificates/) are served directly. |
 
 I used AI coding agents for the initial scaffold, then reviewed and refined the bilingual content, project details, navigation, and responsive design.

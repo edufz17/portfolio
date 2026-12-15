@@ -330,6 +330,13 @@ const LANG_STORAGE_KEY = "portfolio-lang";
 
 function setLanguage(lang, remember = true) {
   lang = lang === "es" ? "es" : "en";
+  const resume = document.querySelector("[data-resume]");
+  if (resume) {
+    const suffix = lang.toUpperCase();
+    resume.href = `assets/documents/CV_Eduardo_${suffix}.pdf`;
+    resume.download = `CV_Eduardo_Fernandez_Zarza_${suffix}.pdf`;
+  }
+
   const strings = translations[lang];
   document.documentElement.lang = lang;
   const url = new URL(location.href);
