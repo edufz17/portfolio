@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" data-i18n-content="projects.subtitle" content="Data engineering first, then backend and web. A selection of the work I&#x27;m most proud of.">
+    <meta name="description" data-i18n-content="projects.subtitle" content="I use Python to collect and validate electricity prices in Spain. I’m now building a backend with FastAPI to query historical prices.">
     <meta name="theme-color" content="#f3ebdd">
     <title>Projects | Eduardo Fernández Zarza</title>
     <link rel="stylesheet" href="assets/css/styles.css">
@@ -56,32 +56,38 @@
         <header class="chapter-head">
           <p class="eyebrow" data-i18n="projects.label">Projects</p>
           <h1 data-i18n="projects.title">Things I've built and shipped</h1>
-          <p class="intro" data-i18n="projects.subtitle">Data engineering first, then backend and web. A selection of the work I'm most proud of.</p>
+          <p class="intro" data-i18n="projects.subtitle">I use Python to collect and validate electricity prices in Spain. I’m now building a backend with FastAPI to query historical prices.</p>
         </header>
         <article class="featured-work">
           <div class="work-main">
             <div class="work-meta">
               <span class="work-index">01</span>
               <span data-i18n="projects.featured">Featured project</span>
-              <span class="status" data-i18n="projects.p3.status">Actively developed</span>
+              <span class="status" data-i18n="projects.p3.status">ETL operational</span>
             </div>
-            <h2 id="project-p3" data-i18n="projects.p3.title">Spanish Electricity Market Analyzer</h2>
-            <span class="kicker" data-i18n="projects.p3.kicker">End-to-end data pipeline</span>
+            <h2 id="project-p3" data-i18n="projects.p3.title">PipelineETL · Electricity prices in Spain</h2>
+            <h3 class="kicker" data-i18n="projects.p3.kicker">Historical price updates</h3>
             <p data-i18n="projects.p3.desc">
-              An end-to-end ETL pipeline that extracts Spanish electricity market data from a public API,
-              cleans and transforms it with Pandas, and loads it into PostgreSQL. It covers the full data
-              lifecycle — extraction, validation, transformation and storage — leaving a clean,
-              analysis-ready dataset.
+              I built a Python pipeline to keep a history of electricity prices from Red Eléctrica de
+              España (REE). I can rerun any date range to correct prices or fill gaps without creating
+              duplicate records.
+            </p>
+            <h3 class="kicker" data-i18n="projects.p3.backendTitle">FastAPI backend · In development</h3>
+            <p data-i18n="projects.p3.backend">
+              I’m building an API to serve the prices stored by the pipeline. I’ve implemented user
+              lookup in PostgreSQL, password verification against stored hashes and JWT issuance with a
+              user role and configurable expiration.
             </p>
             <div class="tech">
               <span>Python</span>
-              <span>Pandas</span>
+              <span>pandas</span>
               <span>PostgreSQL</span>
-              <span>ETL</span>
-              <span>Data Engineering</span>
+              <span>Docker Compose</span>
+              <span>FastAPI</span>
+              <span>JWT</span>
             </div>
             <p class="progress">
-              <span data-i18n="projects.p3.progress">Working pipeline · architecture evolving</span>
+              <span data-i18n="projects.p3.progress">Next step · Build Streamlit dashboards using the API.</span>
             </p>
             <div class="project-links">
               <a id="repo-p3" aria-labelledby="repo-p3 project-p3" data-i18n="projects.github" href="https://github.com/edufz17/PipelineETL" rel="noopener noreferrer" target="_blank">GitHub</a>
@@ -96,7 +102,7 @@
                 </svg>
                 <div>
                   <p data-i18n="projects.p3.stage1Title">Extract</p>
-                  <p data-i18n="projects.p3.stage1Desc">Pulls market data from a public electricity API.</p>
+                  <p data-i18n="projects.p3.stage1Desc">Fetches prices from the REE API for a given date range.</p>
                 </div>
               </li>
               <li>
@@ -105,7 +111,7 @@
                 </svg>
                 <div>
                   <p data-i18n="projects.p3.stage2Title">Transform</p>
-                  <p data-i18n="projects.p3.stage2Desc">Cleans, normalises and aggregates the raw data with Pandas.</p>
+                  <p data-i18n="projects.p3.stage2Desc">Uses pandas to convert timestamps to UTC and discard rows with invalid dates or prices.</p>
                 </div>
               </li>
               <li>
@@ -114,12 +120,12 @@
                 </svg>
                 <div>
                   <p data-i18n="projects.p3.stage3Title">Load</p>
-                  <p data-i18n="projects.p3.stage3Desc">Stores the result in PostgreSQL, ready to query.</p>
+                  <p data-i18n="projects.p3.stage3Desc">Inserts or updates prices in PostgreSQL using the indicator and timestamp as a unique key.</p>
                 </div>
               </li>
             </ol>
             <p class="result">
-              <span data-i18n="projects.p3.result">Analysis-ready dataset</span>
+              <span data-i18n="projects.p3.result">An audit table records the status, duration, row count and errors for each run.</span>
             </p>
           </aside>
         </article>
@@ -141,25 +147,6 @@
             <div class="project-links">
               <a id="repo-p1" aria-labelledby="repo-p1 project-p1" data-i18n="projects.github" href="https://github.com/edufz17/portfolio" rel="noopener noreferrer" target="_blank">GitHub</a>
               <a data-i18n="projects.demo" href="https://edufz17.github.io/portfolio/">Live Demo</a>
-            </div>
-          </article>
-          <article>
-            <span class="work-index">03</span>
-            <h2 id="project-p2" data-i18n="projects.p2.title">MatriculasSpring</h2>
-            <p data-i18n="projects.p2.desc">
-              Spring Boot REST API for managing school enrollment data (students and courses). Built
-              with Java 21, Spring Boot 3/4, Spring Data JPA, Hibernate, and MySQL.
-            </p>
-            <div class="tech">
-              <span>Java 21</span>
-              <span>Spring Boot</span>
-              <span>Spring Data JPA</span>
-              <span>Hibernate</span>
-              <span>MySQL</span>
-              <span>Maven</span>
-            </div>
-            <div class="project-links">
-              <a id="repo-p2" aria-labelledby="repo-p2 project-p2" data-i18n="projects.github" href="https://github.com/edufz17/MatriculasSpring" rel="noopener noreferrer" target="_blank">GitHub</a>
             </div>
           </article>
         </div>

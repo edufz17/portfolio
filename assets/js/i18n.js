@@ -44,13 +44,13 @@ const translations = {
 
     // About
     "about.label": "About me",
-    "about.title": "Backend-focused developer in training",
+    "about.title": "Python Developer · Data Engineering and Backend Development",
     "about.p1":
-      "I am a second-year Multi-Platform Application Development (DAM) student with hands-on experience in backend development, APIs, and web scraping with Python. I have also worked with data using Pandas and NumPy, applying the mathematical and quantitative knowledge gained through my previous engineering studies.",
+      "I’m in my second year of Multiplatform Application Development (DAM), with a particular interest in data engineering and backend development with Python. My earlier studies in mechanical engineering gave me a solid foundation in mathematics and an analytical mindset.",
     "about.p2":
-      "My goal is to build a career in data engineering, particularly in data extraction, transformation, and storage using Python, SQL, and ETL pipelines. I am interested in understanding how reliable processes are built to turn data from different sources into information ready for analysis.",
+      "I want to build systems that cover the entire data lifecycle, from extracting and transforming data to making it available through APIs. I enjoy figuring out how these systems work and designing efficient, maintainable and reproducible solutions.",
     "about.p3":
-      "I am currently seeking a company where I can complete my FCT work placement and further develop these skills in a professional environment. I am also open to opportunities in data analysis, automation, and Python backend development.",
+      "I’m looking for an internship (FCT) starting in February 2027, ideally with a data engineering or Python backend team where I can contribute and grow as a developer.",
     "about.card1Title": "ETL Pipelines",
     "about.card1Desc":
       "End-to-end data pipelines: extraction, transformation with Pandas, and loading into databases.",
@@ -65,7 +65,7 @@ const translations = {
     "projects.label": "Projects",
     "projects.title": "Things I've built and shipped",
     "projects.subtitle":
-      "Data engineering first, then backend and web. A selection of the work I'm most proud of.",
+      "I use Python to collect and validate electricity prices in Spain. I’m now building a backend with FastAPI to query historical prices.",
     "projects.github": "GitHub",
     "projects.demo": "Live Demo",
     "projects.featured": "Featured project",
@@ -74,25 +74,25 @@ const translations = {
       "Built by directing AI coding agents for the initial scaffold, then auditing and refining the code myself: bilingual content, responsive layout, project data and contact flow.",
     "projects.p1.aiTag": "AI-agent workflow",
     "projects.p1.tailwind": "Tailwind (initial version)",
-    "projects.p2.title": "MatriculasSpring",
-    "projects.p2.desc":
-      "Spring Boot REST API for managing school enrollment data (students and courses). Built with Java 21, Spring Boot 3/4, Spring Data JPA, Hibernate, and MySQL.",
-    "projects.p3.title": "Spanish Electricity Market Analyzer",
-    "projects.p3.kicker": "End-to-end data pipeline",
-    "projects.p3.status": "Actively developed",
-    "projects.p3.progress": "Working pipeline · architecture evolving",
+    "projects.p3.title": "PipelineETL · Electricity prices in Spain",
+    "projects.p3.kicker": "Historical price updates",
+    "projects.p3.status": "ETL operational",
+    "projects.p3.progress": "Next step · Build Streamlit dashboards using the API.",
     "projects.p3.desc":
-      "An end-to-end ETL pipeline that extracts Spanish electricity market data from a public API, cleans and transforms it with Pandas, and loads it into PostgreSQL. It covers the full data lifecycle — extraction, validation, transformation and storage — leaving a clean, analysis-ready dataset.",
+      "I built a Python pipeline to keep a history of electricity prices from Red Eléctrica de España (REE). I can rerun any date range to correct prices or fill gaps without creating duplicate records.",
+    "projects.p3.backendTitle": "FastAPI backend · In development",
+    "projects.p3.backend":
+      "I’m building an API to serve the prices stored by the pipeline. I’ve implemented user lookup in PostgreSQL, password verification against stored hashes and JWT issuance with a user role and configurable expiration.",
     "projects.p3.stage1Title": "Extract",
     "projects.p3.stage1Desc":
-      "Pulls market data from a public electricity API.",
+      "Fetches prices from the REE API for a given date range.",
     "projects.p3.stage2Title": "Transform",
     "projects.p3.stage2Desc":
-      "Cleans, normalises and aggregates the raw data with Pandas.",
+      "Uses pandas to convert timestamps to UTC and discard rows with invalid dates or prices.",
     "projects.p3.stage3Title": "Load",
     "projects.p3.stage3Desc":
-      "Stores the result in PostgreSQL, ready to query.",
-    "projects.p3.result": "Analysis-ready dataset",
+      "Inserts or updates prices in PostgreSQL using the indicator and timestamp as a unique key.",
+    "projects.p3.result": "An audit table records the status, duration, row count and errors for each run.",
 
     // Certificates
     "certs.label": "Certificates",
@@ -208,13 +208,13 @@ const translations = {
 
     // About
     "about.label": "Sobre mí",
-    "about.title": "Programador en formación con foco en backend",
+    "about.title": "Desarrollador Python · Ingeniería de datos y backend",
     "about.p1":
-      "Soy estudiante de segundo curso de Desarrollo de Aplicaciones Multiplataforma (DAM), con experiencia práctica en desarrollo backend, APIs y web scraping con Python. También he trabajado con datos mediante Pandas y NumPy, aplicando conocimientos matemáticos y cuantitativos de mi formación previa en ingeniería.",
+      "Estudio segundo de Desarrollo de Aplicaciones Multiplataforma (DAM), con especial interés en la ingeniería de datos y el desarrollo backend con Python. Mi formación previa en ingeniería mecánica me ha aportado una base matemática y una mentalidad analítica.",
     "about.p2":
-      "Mi objetivo es orientar mi carrera hacia la ingeniería de datos, especialmente en la extracción, transformación y almacenamiento de información mediante Python, SQL y pipelines ETL. Me interesa comprender cómo se construyen procesos fiables que convierten datos de distintas fuentes en información preparada para su análisis.",
+      "Me interesa construir sistemas que abarquen todo el ciclo de los datos, desde su extracción y transformación hasta su exposición mediante APIs. Disfruto entendiendo cómo funcionan estos sistemas y diseñando soluciones eficientes, mantenibles y reproducibles.",
     "about.p3":
-      "Actualmente busco una empresa donde realizar mis prácticas FCT y seguir desarrollando estas competencias en un entorno profesional. También estoy abierto a oportunidades relacionadas con el análisis de datos, la automatización y el desarrollo backend con Python.",
+      "Actualmente busco realizar mis prácticas (FCT) a partir de febrero de 2027, preferentemente en un equipo de ingeniería de datos o desarrollo backend con Python donde pueda contribuir y seguir creciendo.",
     "about.card1Title": "ETL Pipelines",
     "about.card1Desc":
       "Pipelines de datos completos: extracción, transformación con Pandas y carga en PostgreSQL.",
@@ -229,7 +229,7 @@ const translations = {
     "projects.label": "Proyectos",
     "projects.title": "Lo que he construido y publicado",
     "projects.subtitle":
-      "Ingeniería de datos primero, después backend y web. Una selección de los proyectos de los que estoy más orgulloso.",
+      "Con Python recopilo y valido los precios de la electricidad en España. Ahora estoy desarrollando un backend con FastAPI para consultar el histórico.",
     "projects.github": "GitHub",
     "projects.demo": "Demo en vivo",
     "projects.featured": "Proyecto destacado",
@@ -238,23 +238,23 @@ const translations = {
       "Construido dirigiendo agentes de IA para el esqueleto inicial y, después, auditando y refinando yo mismo el código: contenido bilingüe, diseño responsive, datos de proyectos y flujo de contacto.",
     "projects.p1.aiTag": "Flujo con agentes de IA",
     "projects.p1.tailwind": "Tailwind (versión inicial)",
-    "projects.p2.title": "MatriculasSpring",
-    "projects.p2.desc":
-      "API REST con Spring Boot para gestionar matrículas escolares (alumnos y cursos). Desarrollado con Java 21, Spring Boot 3/4, Spring Data JPA, Hibernate y MySQL.",
-    "projects.p3.title": "Spanish Electricity Market Analyzer",
-    "projects.p3.kicker": "Pipeline de datos end-to-end",
-    "projects.p3.status": "En desarrollo activo",
-    "projects.p3.progress": "Pipeline funcional · arquitectura en evolución",
+    "projects.p3.title": "PipelineETL · Precios de la electricidad en España",
+    "projects.p3.kicker": "Actualización de precios históricos",
+    "projects.p3.status": "ETL operativo",
+    "projects.p3.progress": "Próximo paso · Crear dashboards en Streamlit con los datos de la API.",
     "projects.p3.desc":
-      "Pipeline ETL completo que extrae datos del mercado eléctrico español desde una API pública, los limpia y transforma con Pandas y los carga en PostgreSQL. Cubre todo el ciclo del dato —extracción, validación, transformación y almacenamiento— dejando un conjunto de datos limpio y listo para analizar.",
+      "Desarrollé un pipeline en Python para mantener un histórico de precios de la electricidad de Red Eléctrica de España (REE). Puedo volver a procesar cualquier intervalo de fechas para corregir precios o completar datos sin duplicar registros.",
+    "projects.p3.backendTitle": "Backend con FastAPI · En desarrollo",
+    "projects.p3.backend":
+      "Estoy desarrollando una API para consultar los precios que guarda el pipeline. Ya he implementado la búsqueda de usuarios en PostgreSQL, la verificación de contraseñas mediante hashes y la emisión de tokens JWT con rol y caducidad configurable.",
     "projects.p3.stage1Title": "Extracción",
     "projects.p3.stage1Desc":
-      "Obtiene los datos del mercado desde una API pública.",
+      "Consulta los precios en la API de REE por rango de fechas.",
     "projects.p3.stage2Title": "Transformación",
-    "projects.p3.stage2Desc": "Limpia, normaliza y agrega los datos con Pandas.",
+    "projects.p3.stage2Desc": "Convierte las marcas de tiempo a UTC con pandas y descarta filas sin fecha o precio válidos.",
     "projects.p3.stage3Title": "Carga",
-    "projects.p3.stage3Desc": "Guarda el resultado en PostgreSQL, listo para consultar.",
-    "projects.p3.result": "Datos listos para análisis",
+    "projects.p3.stage3Desc": "Inserta o actualiza precios en PostgreSQL con una clave única por indicador y marca de tiempo.",
+    "projects.p3.result": "Una tabla de auditoría registra el estado, la duración, las filas procesadas y los errores de cada ejecución.",
     // Certificates
     "certs.label": "Certificados",
     "certs.title": "Credenciales y aprendizaje continuo",

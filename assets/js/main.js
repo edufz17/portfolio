@@ -4,11 +4,13 @@
   // Old bookmarks pointed at sections of index.html.
   if (document.body.dataset.page === "home") {
     function openLegacySection() {
-      const section = location.hash.slice(1);
+      let section = location.hash.slice(1);
+      // Old links to the retired project now open the project list.
+      if (/^(project|repo)-p2$/.test(section)) section = "projects";
       let destination;
       if (["about", "projects", "certificates", "skills", "education"].includes(section)) {
         destination = section + ".html";
-      } else if (/^(project|repo)-p[123]$/.test(section)) {
+      } else if (/^(project|repo)-p[13]$/.test(section)) {
         destination = "projects.html";
       } else if (/^(cert|pdf)-(stanford|pythonBackend|cambridge)$/.test(section)) {
         destination = "certificates.html";

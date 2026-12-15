@@ -12,12 +12,12 @@ Each section has its own HTML page and shareable URL. The header links directly 
 | --- | --- |
 | [Home](index.html) | An introduction, a Python profile, my résumé, and contact links. |
 | [About](about.html) | My background, technical interests, and the work placement I'm looking for. |
-| [Projects](projects.html) | The Spanish Electricity Market Analyzer, the MatriculasSpring enrollment API, and this portfolio, with links to their repositories. |
+| [Projects](projects.html) | PipelineETL and this portfolio, with links to their repositories. |
 | [Certificates](certificates.html) | PDFs for Stanford Code in Place, Cambridge C1 English, and Backend with Python & FastAPI, alongside additional courses. |
 | [Skills](skills.html) | Languages, frameworks, and tools I work with. |
 | [Education](education.html) | My current DAM studies and earlier Mechanical Engineering studies. |
 
-The featured **Spanish Electricity Market Analyzer** extracts data from a public electricity API, transforms it with Pandas, and loads it into PostgreSQL. Its project page walks through those three stages in a sand-colored panel against the portfolio's light beige background. [Explore the pipeline repository](https://github.com/edufz17/PipelineETL)
+The featured **PipelineETL** project collects Spanish electricity prices from Red Eléctrica de España, validates them with pandas and updates PostgreSQL without duplicating historical records. Each run is logged in an audit table. The FastAPI backend is in development. It already supports user lookup, password verification and JWT issuance. Planned Streamlit dashboards will use the API to display prices. [Explore the pipeline repository](https://github.com/edufz17/PipelineETL)
 
 ## Project structure
 
