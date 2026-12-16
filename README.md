@@ -14,7 +14,7 @@ Each section has its own HTML page and shareable URL. The header links directly 
 | [About](about.html) | My background, technical interests, and the work placement I'm looking for. |
 | [Projects](projects.html) | PipelineETL and this portfolio, with links to their repositories. |
 | [Certificates](certificates.html) | PDFs for Stanford Code in Place, Cambridge C1 English, and Backend with Python & FastAPI, alongside additional courses. |
-| [Skills](skills.html) | Languages, frameworks, and tools I work with. |
+| [Skills](skills.html) | Languages and tools I use for data engineering, database work and backend development. |
 | [Education](education.html) | My current DAM studies and earlier Mechanical Engineering studies. |
 
 ## Featured project

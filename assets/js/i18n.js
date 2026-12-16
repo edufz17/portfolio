@@ -11,9 +11,7 @@ const translations = {
     "ui.menu": "Menu",
     "ui.email": "Email",
     "ui.period": "2025 — Present",
-    "ui.english": "English C1",
     "ui.remote": "Online",
-    "ui.oop": "OOP",
 
     // Nav
     "nav.home": "Home",
@@ -59,7 +57,7 @@ const translations = {
       "Practical experience modeling data and working with databases in real projects.",
     "about.card3Title": "Backend & APIs",
     "about.card3Desc":
-      "Services, APIs, and solid system design with Python (FastAPI) and Java (Spring Boot).",
+      "Building REST APIs in Python to expose data, integrate services and authenticate users.",
 
     // Projects
     "projects.label": "Projects",
@@ -123,11 +121,18 @@ const translations = {
 
     // Skills
     "skills.label": "Skills",
-    "skills.title": "Tools & technologies I work with",
+    "skills.title": "Technical skills",
     "skills.languages": "Languages",
-    "skills.frameworks": "Frameworks",
+    "skills.dataEngineering": "Data engineering",
+    "skills.etl": "ETL pipelines",
+    "skills.validation": "Data validation",
+    "skills.apiConsumption": "API consumption",
+    "skills.databases": "Databases",
+    "skills.modeling": "Relational modeling",
+    "skills.backend": "Backend & APIs",
+    "skills.rest": "REST APIs",
+    "skills.jwt": "JWT authentication",
     "skills.tools": "Tools",
-    "skills.other": "Other",
 
     // Education
     "edu.label": "Education",
@@ -176,9 +181,7 @@ const translations = {
     "ui.menu": "Menú",
     "ui.email": "Correo electrónico",
     "ui.period": "2025 — Actualidad",
-    "ui.english": "Inglés C1",
     "ui.remote": "En línea",
-    "ui.oop": "POO",
 
     // Nav
     "nav.home": "Inicio",
@@ -223,7 +226,7 @@ const translations = {
       "Experiencia práctica modelando datos y trabajando con bases de datos en proyectos reales.",
     "about.card3Title": "Backend y APIs",
     "about.card3Desc":
-      "Servicios, APIs y diseño de sistemas sólidos con Python (FastAPI) y Java (Spring Boot).",
+      "Desarrollo de APIs REST con Python para exponer datos, integrar servicios y autenticar usuarios.",
 
     // Projects
     "projects.label": "Proyectos",
@@ -280,11 +283,18 @@ const translations = {
 
     // Skills
     "skills.label": "Habilidades",
-    "skills.title": "Herramientas y tecnologías con las que trabajo",
+    "skills.title": "Competencias técnicas",
     "skills.languages": "Lenguajes",
-    "skills.frameworks": "Frameworks",
+    "skills.dataEngineering": "Ingeniería de datos",
+    "skills.etl": "Pipelines ETL",
+    "skills.validation": "Validación de datos",
+    "skills.apiConsumption": "Consumo de APIs",
+    "skills.databases": "Bases de datos",
+    "skills.modeling": "Modelado relacional",
+    "skills.backend": "Backend y APIs",
+    "skills.rest": "APIs REST",
+    "skills.jwt": "Autenticación JWT",
     "skills.tools": "Herramientas",
-    "skills.other": "Otros",
 
     // Education
     "edu.label": "Formación",
