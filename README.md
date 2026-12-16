@@ -1,6 +1,6 @@
 # Eduardo Fernández Zarza — Portfolio
 
-I'm a second-year Multiplatform Application Development (FP DAM) student interested in Python, backend development, and data engineering. This bilingual portfolio brings together my projects, training, certificates, and résumé.
+I'm a second-year Multiplatform Application Development (FP DAM) student focused on data engineering with Python and SQL. I also build backend services with FastAPI. This bilingual portfolio brings together my projects, training, certificates, and résumé.
 
 [Visit the portfolio in English](https://edufz17.github.io/portfolio/?lang=en) · [Ver el portfolio en español](https://edufz17.github.io/portfolio/?lang=es)
 
@@ -17,7 +17,13 @@ Each section has its own HTML page and shareable URL. The header links directly 
 | [Skills](skills.html) | Languages, frameworks, and tools I work with. |
 | [Education](education.html) | My current DAM studies and earlier Mechanical Engineering studies. |
 
-The featured **PipelineETL** project collects Spanish electricity prices from Red Eléctrica de España, validates them with pandas and updates PostgreSQL without duplicating historical records. Each run is logged in an audit table. The FastAPI backend is in development. It already supports user lookup, password verification and JWT issuance. Planned Streamlit dashboards will use the API to display prices. [Explore the pipeline repository](https://github.com/edufz17/PipelineETL)
+## Featured project
+
+[PipelineETL](https://github.com/edufz17/PipelineETL) is a separate project that tracks electricity prices in Spain.
+
+- **Working pipeline.** Python fetches prices from Red Eléctrica de España by date range. It uses pandas to validate records and convert timestamps to UTC. PostgreSQL updates historical prices without duplicating rows and logs each run in an audit table.
+- **FastAPI backend in development.** User lookup, password verification and JWT issuance are implemented. The next step is to expose historical prices through the API.
+- **Planned dashboards.** I plan to use Streamlit to visualise prices retrieved from the API.
 
 ## Project structure
 
@@ -25,6 +31,8 @@ The HTML pages stay in the repository root so the existing page URLs and GitHub 
 
 ```text
 portfolio/
+├── .gitignore
+├── AGENTS.md
 ├── index.html
 ├── about.html
 ├── projects.html
@@ -51,6 +59,12 @@ portfolio/
 └── README.md
 ```
 
+## AI coding guidelines
+
+[AGENTS.md](AGENTS.md) contains the project guidelines for AI coding agents, including editorial standards, bilingual updates and verification steps.
+
+Git ignores the optional `.codex/` and `.agents/` directories at the project root. They can hold local Codex settings and reusable agent skills. Neither directory is required to run or deploy the portfolio.
+
 ## Run locally
 
 From the repository root, start a static server with Python 3. The site uses HTML, CSS, and vanilla JavaScript and requires no build step or package installation.
@@ -64,8 +78,18 @@ python3 -m http.server 5500 --bind 127.0.0.1
 ## Languages and navigation
 
 - Switch between **EN** and **ES** on any page. Internal page links carry the selected language, so a URL such as `projects.html?lang=es` opens directly in Spanish.
-- On a first visit without a language in the URL, the site uses a saved preference if available, then the browser language. English is the fallback.
+- When the URL omits a valid language, the site checks `portfolio-lang` in `localStorage`, then the browser language. English is the fallback.
 - Bookmarks from the original single-page site still work with JavaScript enabled. For example, `index.html#projects` redirects to `projects.html`. The new page links also work with JavaScript disabled, using the English HTML content.
+
+## Résumé downloads
+
+The résumé button on the home page downloads the version that matches the active language. If JavaScript is disabled, it downloads a bilingual PDF with the Spanish résumé on page 1 and the English résumé on page 2.
+
+| Portfolio language | PDF | Download name |
+| --- | --- | --- |
+| English | [CV_Eduardo_EN.pdf](assets/documents/CV_Eduardo_EN.pdf) | `CV_Eduardo_Fernandez_Zarza_EN.pdf` |
+| Spanish | [CV_Eduardo_ES.pdf](assets/documents/CV_Eduardo_ES.pdf) | `CV_Eduardo_Fernandez_Zarza_ES.pdf` |
+| Both languages (without JavaScript) | [resume.pdf](assets/documents/resume.pdf) | `Eduardo-Fernandez-Zarza-CV.pdf` |
 
 ## Maintaining the site
 
@@ -74,6 +98,7 @@ python3 -m http.server 5500 --bind 127.0.0.1
 | Page content | The corresponding HTML file and its English and Spanish strings in [assets/js/i18n.js](assets/js/i18n.js). Keep the default English HTML in sync with the dictionary. |
 | Navigation | The header and previous/next links are in each HTML file. [assets/js/main.js](assets/js/main.js) handles the mobile menu and redirects from old bookmarks. |
 | Visual design | [assets/css/styles.css](assets/css/styles.css) defines the palette, typography, responsive layouts, and print styles. |
-| Downloads | The résumé link follows the active language and downloads the [English](assets/documents/CV_Eduardo_EN.pdf) or [Spanish](assets/documents/CV_Eduardo_ES.pdf) CV as `CV_Eduardo_Fernandez_Zarza_EN.pdf` or `CV_Eduardo_Fernandez_Zarza_ES.pdf`. Without JavaScript, it downloads [both versions](assets/documents/resume.pdf), English first. [Certificate PDFs](assets/documents/certificates/) are served directly. |
+| Résumé | When updating either language version, update the corresponding page in [resume.pdf](assets/documents/resume.pdf) as well. |
+| Certificates | Update the PDFs in [assets/documents/certificates/](assets/documents/certificates/) and their links in [certificates.html](certificates.html). |
 
 I used AI coding agents for the initial scaffold, then reviewed and refined the bilingual content, project details, navigation, and responsive design.
